@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_radio">Add radio</string>
+    <string name="help">Help</string>
+    <string name="empty_list">No radios marked yet.\nTap \"Add radio\" and pick one of your Bluetooth devices.</string>
+    <string name="last_disconnection">Last disconnection: %1$s</string>
+    <string name="no_disconnection_yet">No disconnections recorded yet</string>
+    <string name="remove_radio_title">Remove radio</string>
+    <string name="remove_radio_message">Remove %1$s? All locations saved for this radio will also be deleted.</string>
+    <string name="remove">Remove</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="permissions_denied">Missing permissions (location or Bluetooth). Enable them in Settings so the app works fully.</string>
+
+    <!-- Bluetooth devices dialog -->
+    <string name="bonded_status">Devices from your Bluetooth. Tap the one that is your car\'s radio to add it.</string>
+    <string name="bonded_empty">No devices found in your Bluetooth. If you have a radio, pair it first in Settings → Bluetooth.</string>
+    <string name="bonded_permission">Bluetooth permission missing. Grant the permission (or enable it in Settings) so you can see your devices.</string>
+
+    <!-- Name dialog -->
+    <string name="name_radio_title">Radio name</string>
+    <string name="name_radio_message">Which car does \"%1$s\" belong to? Change the name if you want to identify it differently.</string>
+    <string name="radio_name_hint">Name (e.g. Home car)</string>
+
+    <!-- Locations screen -->
+    <string name="locations_title">Locations</string>
+    <string name="locations_hint">Tap a location to view it in Google Maps and decide whether to start navigation.</string>
+    <string name="locations_empty">This radio hasn\'t disconnected yet.\nWhen it does, its location will appear here.</string>
+    <string name="location_when">%1$s\n%2$s</string>
+    <string name="no_position_title">No position</string>
+    <string name="no_position_saved">This disconnection didn\'t save a position (location permission missing or the GPS had no fix).</string>
+    <string name="location_recovered">Approximate: the app was closed (no position)</string>
+    <string name="recovered_explained">This disconnection could NOT be recorded at the time: the app was force-closed (e.g. swiped away from recents) and Android doesn\'t allow recording. The time shown is approximate (last confirmed connection) and there is no position: the phone may have traveled with the car since then.</string>
+    <string name="no_maps_available">No maps app is available to view the location.</string>
+
+    <!-- Help screen -->
+    <string name="help_title">Help</string>
+
+    <!-- Background service and notifications (tasks 4 and 5) -->
+    <string name="channel_watch_name">Parking log</string>
+    <string name="channel_watch_desc">Shows that the app is watching for your radios disconnecting. Keeps the logging running with the app closed.</string>
+    <string name="channel_result_name">Saved locations</string>
+    <string name="channel_result_desc">Notifies you when a radio\'s location is saved as it disconnects.</string>
+    <string name="watch_text_watching">Watching your car radios. Tap to open the app.</string>
+    <string name="watch_text_connected">Connected to %1$s — logging parking as it disconnects.</string>
+    <string name="watch_text_saved">Location of %1$s saved ✓</string>
+    <string name="saved_title">Car location saved</string>
+    <string name="saved_text">The location of \"%1$s\" was saved when it disconnected. Tap to view it on the map.</string>
+    <string name="saved_text_no_pos">\"%1$s\" disconnected, but the GPS had no position. Tap to see the details.</string>
+    <string name="saved_text_recovered">\"%1$s\" disconnected while the app was closed. Approximate time and no position. Tap to see the details.</string>
+
+    <!-- Battery optimization dialog -->
+    <string name="battery_dialog_title">Keep the logging alive</string>
+    <string name="battery_dialog_message">To save the car\'s location even with the app closed, Where\'s my car! needs to stay active in the background.\n\nMany phones (Blackview, Xiaomi, Samsung…) close background apps, and then disconnections CANNOT be recorded.\n\nIn \"Settings → Battery\", set Where\'s my car! to unrestricted / exempt from optimization. You will see a persistent notification: that is the price of letting Android keep the app working.\n\nOpen the battery settings?</string>
+    <string name="battery_dialog_open">Open settings</string>
+
+    <!-- "Options" menu (v0.3.5): a single header button groups the four -->
+    <string name="options">Options</string>
+    <string name="language">Language</string>
+    <string name="language_system">System language</string>
+
+    <!-- "Check settings" dialog (v0.3.2) -->
+    <string name="check">Check</string>
+    <string name="check_title">Check settings</string>
+    <string name="check_message">Tap a setting to open its screen in Settings.\n%1$s OK · %2$s needs fixing</string>
+    <string name="check_battery">%1$s Exempt from battery optimization (Android won\'t close it in the background)</string>
+    <string name="check_location_switch">%1$s Phone location turned on (GPS or networks)</string>
+    <string name="check_location_perm">%1$s Location permission granted to the app</string>
+    <string name="check_notifications">%1$s Notifications allowed (save alert and persistent notification)</string>
+    <string name="check_service_ok">%1$s Logging service running</string>
+    <string name="check_service_dead">%1$s Service stopped — tap to start it</string>
+    <string name="check_service_noradios">• Service stopped (no radios marked: nothing to watch)</string>
+    <string name="check_background_perm">%1$s Location permission \"allowed all the time\" (essential with the screen off)</string>
+    <string name="close">Close</string>
+
+    <!-- One-shot background location permission dialog (v0.3.3) -->
+    <string name="bg_location_title">Location \"allowed all the time\"</string>
+    <string name="bg_location_message">Where\'s my car! collects location data to save where you parked, even when the app is closed or not in use.\n\nTo know where you parked when you are ALREADY out of the car (screen off, app in the background), Where\'s my car! needs the location permission \"Allow all the time\". Without it, Android denies any new position: the app could only save the last position the system had cached (the one from the trip, which isn\'t always fresh).\n\nThe app does NOT track you: it only requests the position for ~20 seconds, at the exact moment the car radio disconnects.\n\nGrant it now?</string>
+    <string name="bg_location_allow">Grant</string>
+
+    <!-- v0.4.1: privacy policy must be reachable INSIDE the app (background
+         location declaration requirement, Help 9799150). -->
+    <string name="privacy_policy_title">Privacy policy</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Car photo (v0.3.6) -->
+    <string name="photo_title">Car photo</string>
+    <string name="photo_none">This car doesn\'t have a photo yet.\nTap «Take a photo» to add one.</string>
+    <string name="photo_take">Take a photo</string>
+    <string name="photo_change">Change photo</string>
+    <string name="photo_open">View the car photo</string>
+    <string name="photo_open_named">View %1$s\'s photo</string>
+    <string name="photo_add_named">Add a photo to %1$s</string>
+    <string name="photo_actions">What do you want to do with the photo?</string>
+    <string name="photo_change_camera">Take a new photo</string>
+    <string name="photo_change_gallery">Choose from the gallery</string>
+    <string name="photo_delete">Delete the photo</string>
+    <string name="photo_delete_title">Delete photo</string>
+    <string name="photo_delete_message">Delete %1$s\'s photo? You can add another one anytime.</string>
+    <string name="photo_invalid_title">The image could not be used</string>
+    <string name="photo_invalid_message">The chosen image could not be read (unsupported format or damaged file). Try another one or take a new photo.</string>
+
+    <string name="help_text">WHAT DOES EACH BUTTON AND FIELD DO?\n\nMAIN SCREEN\n• \"Add radio\": opens the list of your Bluetooth devices (the same one you see in Settings → Bluetooth). Pick the one that is your car\'s radio or Bluetooth.\n• \"Check\": reviews the critical settings live (battery, location, permissions, notifications and the logging service) and takes you to the exact Settings screen to fix whatever is missing.\n• \"Options\": opens a menu with \"Check\", \"Add radio\", \"Language\" and \"Help\". \"Language\" changes only the app\'s language (not the phone\'s); \"System language\" follows the phone again.\n• Each card in the list shows the radio\'s name, its MAC address and when it last disconnected.\n• On the right of each card there is a thumbnail: that car\'s photo or, if it has none yet, a small car in a color unique to each car. Tap the thumbnail to see the photo full size; there you can take a new photo with the camera, pick one from the gallery, or delete it.\n• Green dot on a card: that radio\'s Bluetooth is connected right now (you are in the car). The connected radio moves to the top of the list; as soon as it disconnects, it goes back to its place.\n• Single tap on a card: opens the list of saved locations for that car (most recent to oldest).\n• Long press on a card: asks whether you want to delete it (along with all its locations) and asks for confirmation.\n\n\"ADD RADIO\" DIALOG\n• Shows the devices from your Bluetooth. Tap the one that is the radio to continue.\n• If it says \"No devices found\", pair the radio first in Settings → Bluetooth.\n\n\"RADIO NAME\" DIALOG\n• Text field with the Bluetooth device name by default. Change the name if you want to identify it differently (e.g. \"Home car\"). \"Add\" saves the radio; \"Cancel\" closes the dialog.\n\n\"LOCATIONS\" SCREEN\n• List of the moments the radio disconnected, from most recent to oldest. The first one is the last disconnection: usually where you parked the car.\n• Each entry shows how long ago it was, the date and time, and the coordinates (or \"No position\" if the GPS had no fix).\n• Tap an entry: Google Maps opens with the location marked. From there you decide whether to start navigation.\n\nHOW THE APP LOGS WITH THE APP CLOSED\n• The app keeps a background service with a persistent notification (\"Watching your car radios…\" / \"Connected to … — logging parking\"). That notification is mandatory: it is what guarantees Android doesn\'t close the app and miss disconnections. When you remove all the radios, the notification disappears on its own.\n• When a marked radio disconnects, an alert sounds: \"Car location saved\". Tap it and Google Maps opens with the marker (it works just like tapping the entry on the locations screen).\n• When a radio disconnects, the app looks for the position for a few seconds (GPS + networks, keeping the processor awake for a while): without that, with the screen just turned off the phone gets no fix and the event would be left as \"No position\".\n• To be able to look for that position with the screen off, Android requires the location permission \"Allow all the time\": the app asks for it the first time (and the \"Check\" button reviews it). Without it, the system denies new positions in the background and only the last cached position from the trip would remain. The app does NOT track: it only checks the position for a few seconds when the radio disconnects.\n• IMPORTANT: many phones (Blackview, Xiaomi, Samsung…) close background apps, and then disconnections are NOT saved. Exclude the app from battery optimization: Settings → Battery → Where\'s my car! → Unrestricted / Don\'t optimize. The first time you open the app it will offer this with a shortcut.\n• The app deliberately does NOT appear in the recent apps list: that way nobody can swipe it away, and many phones (Blackview…) really close it on swipe and kill the logging. Always reopen it from its icon; the background service is independent of that screen and stays alive.\n• If the radio disconnects while the app has been force-closed, reopening the app will bring up an alert: \"disconnected while the app was closed\". An APPROXIMATE entry is saved (time of the last confirmed connection, no position: the phone may already have traveled with you). It is an emergency recovery: the reliable way to record every disconnection with its real location is to keep the app alive (exempt from battery optimization; the \"Check\" button reviews all of this).\n\nUSAGE EXAMPLES\n1. Add a radio: \"Add radio\" → tap your car\'s Bluetooth → give it a name (e.g. \"Home car\") → \"Add\". From now on, every time that radio disconnects, the app saves where the phone was.\n2. Delete a radio: long press on its card → \"Remove\" (the radio and its locations disappear).\n3. View the latest location: tap the card → the first entry in the list is the most recent.\n4. Go get your car: tap the most recent entry → Google Maps opens with the marker → tap \"Directions\" to be taken there.\n5. When you get out of the car: as the radio disconnects, the \"Location saved\" alert will sound; tap it and Maps will show you where you left it.\n\nPRIVACY\nWhere\'s my car! collects location data to save where you parked, even when the app is closed or not in use. Everything stays on your phone: the app has no servers, analytics or ads.\nPrivacy policy: https://jcmcharro.github.io/where-s-my-car-/\n</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#F5EAD2</color>
+    <!-- Verde Material 500: bola de radio conectada (tarea 1). -->
+    <color name="connected_dot">#4CAF50</color>
+
+    <!-- v0.3.6: paleta del placeholder «sin foto» — un tinte por radio, asignado
+         por id (ver CarColors). Tonos medios con contraste con el texto. -->
+    <color name="car_color_0">#3F6E91</color>
+    <color name="car_color_1">#C0563B</color>
+    <color name="car_color_2">#4A8A5C</color>
+    <color name="car_color_3">#8A5FA8</color>
+    <color name="car_color_4">#C88A2E</color>
+    <color name="car_color_5">#3B8F95</color>
+    <color name="car_color_6">#A8496A</color>
+    <color name="car_color_7">#5C6BAF</color>
+    <color name="car_color_8">#7A7F3C</color>
+    <color name="car_color_9">#5D6670</color>
+</resources>

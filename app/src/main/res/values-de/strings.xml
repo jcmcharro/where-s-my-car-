@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_radio">Radio hinzufügen</string>
+    <string name="help">Hilfe</string>
+    <string name="empty_list">Noch keine Radios markiert.\nTippe auf „Radio hinzufügen“ und wähle eines deiner Bluetooth-Geräte aus.</string>
+    <string name="last_disconnection">Letzte Trennung: %1$s</string>
+    <string name="no_disconnection_yet">Noch keine Trennungen aufgezeichnet</string>
+    <string name="remove_radio_title">Radio entfernen</string>
+    <string name="remove_radio_message">%1$s entfernen? Dabei werden auch alle gespeicherten Standorte dieses Radios gelöscht.</string>
+    <string name="remove">Entfernen</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="add">Hinzufügen</string>
+    <string name="permissions_denied">Berechtigungen fehlen (Standort oder Bluetooth). Aktiviere sie in den Einstellungen, damit die App vollständig funktioniert.</string>
+
+    <!-- Dialog über Bluetooth-Geräte -->
+    <string name="bonded_status">Geräte über dein Bluetooth. Tippe auf das Gerät, das das Radio deines Autos ist, um es hinzuzufügen.</string>
+    <string name="bonded_empty">Es wurde kein Gerät in deinem Bluetooth gefunden. Wenn du ein Radio hast, kopple es zuerst in den Einstellungen → Bluetooth.</string>
+    <string name="bonded_permission">Die Bluetooth-Berechtigung fehlt. Erteile die Berechtigung (oder aktiviere sie in den Einstellungen), um deine Geräte sehen zu können.</string>
+
+    <!-- Namensdialog -->
+    <string name="name_radio_title">Name des Radios</string>
+    <string name="name_radio_message">Zu welchem Auto gehört „%1$s“? Ändere den Namen, wenn du es anders identifizieren möchtest.</string>
+    <string name="radio_name_hint">Name (z. B. Familienauto)</string>
+
+    <!-- Standortbildschirm -->
+    <string name="locations_title">Standorte</string>
+    <string name="locations_hint">Tippe auf einen Standort, um ihn in Google Maps zu sehen und zu entscheiden, ob du die Navigation startest.</string>
+    <string name="locations_empty">Dieses Radio hat sich noch nicht getrennt.\nWenn es sich trennt, erscheint sein Standort hier.</string>
+    <string name="location_when">%1$s\n%2$s</string>
+    <string name="no_position_title">Keine Position</string>
+    <string name="no_position_saved">Für diese Trennung wurde keine Position gespeichert (Standortberechtigung fehlt oder das GPS hatte keinen Fix).</string>
+    <string name="location_recovered">Ungefähre Angabe: die App war geschlossen (ohne Position)</string>
+    <string name="recovered_explained">Diese Trennung konnte NICHT zum Zeitpunkt des Geschehens aufgezeichnet werden: Die App wurde zwangsweise beendet (z. B. durch Wegwischen aus den zuletzt geöffneten Apps), und Android erlaubt das Aufzeichnen nicht. Die angezeigte Zeit ist ungefähr (zuletzt bestätigte Verbindung), und es gibt keine Position: Das Telefon kann seitdem mit dem Auto unterwegs gewesen sein.</string>
+    <string name="no_maps_available">Es ist keine Karten-App verfügbar, um den Standort anzuzeigen.</string>
+
+    <!-- Hilfebildschirm -->
+    <string name="help_title">Hilfe</string>
+
+    <!-- Hintergrunddienst und Benachrichtigungen (Aufgaben 4 und 5) -->
+    <string name="channel_watch_name">Parkaufzeichnung</string>
+    <string name="channel_watch_desc">Zeigt an, dass die App auf Trennungen deiner Radios achtet. Hält die Aufzeichnung auch bei geschlossener App am Laufen.</string>
+    <string name="channel_result_name">Gespeicherte Standorte</string>
+    <string name="channel_result_desc">Benachrichtigt dich, wenn der Standort eines Radios beim Trennen gespeichert wird.</string>
+    <string name="watch_text_watching">Achte auf deine Auto-Radios. Tippe, um die App zu öffnen.</string>
+    <string name="watch_text_connected">Mit %1$s verbunden — zeichnet beim Trennen den Parkort auf.</string>
+    <string name="watch_text_saved">Standort von %1$s gespeichert ✓</string>
+    <string name="saved_title">Standort des Autos gespeichert</string>
+    <string name="saved_text">Der Standort von „%1$s“ wurde beim Trennen gespeichert. Tippe, um ihn auf der Karte zu sehen.</string>
+    <string name="saved_text_no_pos">„%1$s“ hat sich getrennt, aber das GPS hatte keine Position. Tippe, um die Details zu sehen.</string>
+    <string name="saved_text_recovered">„%1$s“ hat sich bei geschlossener App getrennt. Ungefähre Zeit und ohne Position. Tippe, um die Details zu sehen.</string>
+
+    <!-- Dialog zur Akku-Optimierung -->
+    <string name="battery_dialog_title">Halte die Aufzeichnung am Leben</string>
+    <string name="battery_dialog_message">Um den Standort des Autos auch bei geschlossener App zu speichern, muss Where\'s my car! im Hintergrund aktiv bleiben.\n\nViele Telefone (Blackview, Xiaomi, Samsung…) beenden Apps im Hintergrund, und dann können TRENNUNGEN NICHT aufgezeichnet werden.\n\nSetze Where\'s my car! unter „Einstellungen → Akku“ auf keine Einschränkung / von der Optimierung ausgenommen. Du siehst eine dauerhafte Benachrichtigung: Das ist der Preis dafür, dass Android die App arbeiten lässt.\n\nDie Akkoeinstellungen öffnen?</string>
+    <string name="battery_dialog_open">Einstellungen öffnen</string>
+
+    <!-- Menü „Optionen“ (v0.3.5): ein einziger Knopf in der Kopfzeile bündelt die vier -->
+    <string name="options">Optionen</string>
+    <string name="language">Sprache</string>
+    <string name="language_system">Systemsprache</string>
+
+    <!-- Dialog „Einstellungen prüfen“ (v0.3.2) -->
+    <string name="check">Prüfen</string>
+    <string name="check_title">Einstellungen prüfen</string>
+    <string name="check_message">Tippe auf eine Einstellung, um ihre Seite in den Einstellungen zu öffnen.\n%1$s korrekt · %2$s muss behoben werden</string>
+    <string name="check_battery">%1$s Ausgenommen von der Akku-Optimierung (Android beendet sie nicht im Hintergrund)</string>
+    <string name="check_location_switch">%1$s Ortung des Telefons aktiviert (GPS oder Netzwerke)</string>
+    <string name="check_location_perm">%1$s Standortberechtigung der App erteilt</string>
+    <string name="check_notifications">%1$s Benachrichtigungen erlaubt (Speicherhinweis und dauerhafte Benachrichtigung)</string>
+    <string name="check_service_ok">%1$s Aufzeichnungsdienst läuft</string>
+    <string name="check_service_dead">%1$s Dienst gestoppt — tippe, um ihn zu starten</string>
+    <string name="check_service_noradios">• Dienst gestoppt (keine Radios markiert: nichts zu überwachen)</string>
+    <string name="check_background_perm">%1$s Standortberechtigung „jederzeit zulassen“ (mit ausgeschaltetem Bildschirm unerlässlich)</string>
+    <string name="close">Schließen</string>
+
+    <!-- Einmaliger Dialog zur Hintergrund-Standortberechtigung (v0.3.3) -->
+    <string name="bg_location_title">Standort „jederzeit zulassen“</string>
+    <string name="bg_location_message">Where\'s my car! erhebt Standortdaten, um zu speichern, wo du geparkt hast – auch wenn die App geschlossen ist oder nicht genutzt wird.\n\nUm zu wissen, wo du geparkt hast, wenn du NICHT MEHR im Auto bist (Bildschirm aus, App im Hintergrund), benötigt Where\'s my car! die Standortberechtigung „Jederzeit zulassen“. Ohne sie verweigert Android jede neue Position: Die App könnte nur die letzte Position speichern, die das System im Cache hatte (die von der Fahrt, die nicht immer aktuell ist).\n\nDie App verfolgt dich NICHT: Sie fordert die Position nur etwa 20 Sekunden lang an, genau in dem Moment, in dem sich das Radio des Autos trennt.\n\nJetzt erteilen?</string>
+    <string name="bg_location_allow">Erteilen</string>
+
+    <!-- v0.4.1: Die Datenschutzrichtlinie muss IN der App erreichbar sein
+         (Anforderung der Deklaration für Standort im Hintergrund, Help 9799150). -->
+    <string name="privacy_policy_title">Datenschutzrichtlinie</string>
+    <string name="not_now">Später</string>
+
+    <!-- Autofoto (v0.3.6) -->
+    <string name="photo_title">Autofoto</string>
+    <string name="photo_none">Dieses Auto hat noch kein Foto.\nTippe auf „Foto machen“, um eins hinzuzufügen.</string>
+    <string name="photo_take">Foto machen</string>
+    <string name="photo_change">Foto ändern</string>
+    <string name="photo_open">Das Autofoto ansehen</string>
+    <string name="photo_open_named">Foto von %1$s ansehen</string>
+    <string name="photo_add_named">Foto zu %1$s hinzufügen</string>
+    <string name="photo_actions">Was möchtest du mit dem Foto machen?</string>
+    <string name="photo_change_camera">Neues Foto machen</string>
+    <string name="photo_change_gallery">Aus der Galerie wählen</string>
+    <string name="photo_delete">Foto löschen</string>
+    <string name="photo_delete_title">Foto löschen</string>
+    <string name="photo_delete_message">Foto von %1$s löschen? Du kannst jederzeit ein neues hinzufügen.</string>
+    <string name="photo_invalid_title">Das Bild konnte nicht verwendet werden</string>
+    <string name="photo_invalid_message">Das gewählte Bild konnte nicht gelesen werden (nicht unterstütztes Format oder beschädigte Datei). Versuche ein anderes oder mache ein neues Foto.</string>
+
+    <string name="help_text">WAS TUN DIE EINZELNEN SCHALTFLÄCHEN UND FELDER?\n\nHAUPTBILDSCHIRM\n• „Radio hinzufügen“: öffnet die Liste der Bluetooth-Geräte (dieselbe Liste, die du in den Einstellungen → Bluetooth siehst). Wähle das Gerät aus, das das Radio oder das Bluetooth deines Autos ist.\n• „Prüfen“: überprüft live die kritischen Einstellungen (Akku, Ortung, Berechtigungen, Benachrichtigungen und den Aufzeichnungsdienst) und führt dich zum passenden Bildschirm in den Einstellungen, um Fehlendes zu beheben.\n• „Optionen“: öffnet ein Menü mit „Prüfen“, „Radio hinzufügen“, „Sprache“ und „Hilfe“. „Sprache“ ändert nur die Sprache der App (nicht die des Telefons); „Systemsprache“ folgt wieder der Telefonsprache.\n• Jede Karte der Liste zeigt den Namen des Radios, seine MAC-Adresse und wann es sich zuletzt getrennt hat.\n• Rechts auf jeder Karte ist ein Miniaturbild: das Foto dieses Autos oder, wenn es noch keines hat, ein kleines Auto in einer für jedes Auto unterschiedlichen Farbe. Tippe auf das Miniaturbild, um das Foto groß zu sehen; dort kannst du ein neues Foto mit der Kamera machen, eines aus der Galerie wählen oder es löschen.\n• Grüner Punkt auf einer Karte: Das Bluetooth dieses Radios ist gerade verbunden (du sitzt im Auto). Das verbundene Radio rutscht an die erste Stelle der Liste; sobald es sich trennt, kehrt es an seinen Platz zurück.\n• Einfaches Tippen auf eine Karte: öffnet die Liste der gespeicherten Standorte dieses Autos (vom neuesten zum ältesten).\n• Langes Drücken auf einer Karte: fragt, ob du sie löschen möchtest (zusammen mit allen ihren Standorten), und bittet um Bestätigung.\n\nDIALOG „RADIO HINZUFÜGEN“\n• Zeigt die Geräte deines Bluetooth. Tippe auf das Gerät, das das Radio ist, um fortzufahren.\n• Falls „Kein Gerät gefunden“ erscheint, kopple das Radio zuerst in den Einstellungen → Bluetooth.\n\nDIALOG „NAME DES RADIOS“\n• Textfeld mit dem Namen des Bluetooth-Geräts als Standardwert. Ändere den Namen, wenn du es anders identifizieren möchtest (z. B. „Familienauto“). „Hinzufügen“ speichert das Radio; „Abbrechen“ schließt den Dialog.\n\nBILDSCHIRM „STANDORTE“\n• Liste der Zeitpunkte, an denen sich das Radio getrennt hat, vom neuesten zum ältesten. Der erste Eintrag ist die letzte Trennung: Normalerweise ist das der Ort, an dem du geparkt hast.\n• Jeder Eintrag zeigt, wie lange her das war, das Datum und die Uhrzeit sowie die Koordinaten (oder „Keine Position“, wenn das GPS keinen Fix hatte).\n• Tippe auf einen Eintrag: Google Maps öffnet sich mit dem markierten Standort. Von dort entscheidest du selbst, ob du die Navigation startest.\n\nWIE DIE APP BEI GESCHLOSSENER APP AUFZEICHNET\n• Die App hält einen Hintergrunddienst mit einer dauerhaften Benachrichtigung aufrecht („Achte auf deine Auto-Radios…“ / „Mit … verbunden — zeichnet beim Trennen den Parkort auf“). Diese Benachrichtigung ist Pflicht: Sie stellt sicher, dass Android die App nicht beendet und Trennungen verloren gehen. Wenn du alle Radios entfernst, verschwindet die Benachrichtigung von allein.\n• Wenn sich ein markiertes Radio trennt, ertönt ein Hinweis: „Standort des Autos gespeichert“. Tippe darauf, und Google Maps öffnet sich mit der Markierung (es funktioniert genauso wie das Tippen auf den Eintrag im Standortbildschirm).\n• Wenn sich ein Radio trennt, sucht die App einige Sekunden lang nach der Position (GPS + Netzwerke, wobei der Prozessor eine Weile wach gehalten wird): Ohne das liefert das Telefon mit gerade ausgeschaltetem Bildschirm keinen Fix, und das Ereignis bliebe mit „Keine Position“ vermerkt.\n• Damit diese Position bei ausgeschaltetem Bildschirm gefunden werden kann, verlangt Android die Standortberechtigung „Jederzeit zulassen“: Die App fragt sie beim ersten Start ab (und die Schaltfläche „Prüfen“ kontrolliert sie). Ohne sie verweigert das System neue Positionen im Hintergrund, und es bliebe nur die letzte Position aus dem Cache der Fahrt. Die App verfolgt dich NICHT: Sie schaut nur einige Sekunden nach der Position, wenn sich das Radio trennt.\n• WICHTIG: Viele Telefone (Blackview, Xiaomi, Samsung…) beenden Apps im Hintergrund, und dann werden TRENNUNGEN NICHT gespeichert. Nimm die App von der Akku-Optimierung aus: Einstellungen → Akku → Where\'s my car! → Keine Einschränkung / Nicht optimieren. Beim ersten Öffnen der App schlägt sie dir das per Verknüpfung vor.\n• Die App erscheint absichtlich NICHT in der Liste der zuletzt geöffneten Apps: So kann niemand sie wegwiseen — viele Telefone (Blackview…) beenden sie beim Wegwiseen endgültig und töten die Aufzeichnung. Öffne sie immer über ihr Symbol neu; der Hintergrunddienst ist unabhängig von diesem Bildschirm und bleibt aktiv.\n• Wenn sich das Radio trennt, während die App zwangsweise beendet wurde, ertönt beim nächsten Öffnen ein Hinweis: „hat sich bei geschlossener App getrennt“. Es wird ein UNGEFÄHRE(r) Eintrag gespeichert (Zeitpunkt der zuletzt bestätigten Verbindung, ohne Position: Das Telefon kann seitdem schon mit dir unterwegs gewesen sein). Das ist eine Notfall-Wiederherstellung: Der zuverlässige Weg, jede Trennung mit ihrem tatsächlichen Standort aufzuzeichnen, ist, die App am Leben zu erhalten (von der Akku-Optimierung ausgenommen; die Schaltfläche „Prüfen“ kontrolliert all das).\n\nANWENDUNGSBEISPIELE\n1. Radio hinzufügen: „Radio hinzufügen“ → tippe auf das Bluetooth deines Autos → gib ihm einen Namen (z. B. „Familienauto“) → „Hinzufügen“. Von nun an speichert die App jedes Mal, wenn sich dieses Radio trennt, wo sich das Telefon befand.\n2. Radio löschen: lange auf seine Karte drücken → „Entfernen“ (das Radio und seine Standorte verschwinden).\n3. Letzten Standort ansehen: tippe auf die Karte → der erste Eintrag der Liste ist der neueste.\n4. Zum Auto gehen: tippe auf den neuesten Eintrag → Google Maps öffnet sich mit der Markierung → tippe auf „Routen“/„Route“, um dich dorthin führen zu lassen.\n5. Beim Aussteigen: Wenn sich das Radio trennt, ertönt der Hinweis „Standort gespeichert“; tippe darauf, und Maps zeigt dir, wo du das Auto geparkt hast.\n\nDATENSCHUTZ\nWhere\'s my car! erhebt Standortdaten, um zu speichern, wo du geparkt hast – auch wenn die App geschlossen ist oder nicht genutzt wird. Alles bleibt auf deinem Telefon: Die App hat keine Server, keine Analyse und keine Werbung.\nDatenschutzrichtlinie: https://jcmcharro.github.io/where-s-my-car-/\n</string>
+</resources>

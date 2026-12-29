@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Idiomas admitidos (v0.3.5): aparecen en Ajustes → Aplicaciones → Where's my
+     car! → Idiomas (API 33+) y son los únicos que acepta el selector in-app de
+     LanguageDialog. El español es el idioma por defecto del APK (values/). -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="es" />
+    <locale android:name="en" />
+    <locale android:name="fr" />
+    <locale android:name="de" />
+    <locale android:name="pt" />
+    <locale android:name="zh" />
+    <locale android:name="ar" />
+    <locale android:name="ru" />
+</locale-config>

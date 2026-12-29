@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_radio">添加车载蓝牙</string>
+    <string name="help">帮助</string>
+    <string name="empty_list">尚未添加任何车载设备。\n点击「添加车载蓝牙」，然后从你的蓝牙设备中选择一个。</string>
+    <string name="last_disconnection">上次断开连接：%1$s</string>
+    <string name="no_disconnection_yet">尚无已记录的断开连接</string>
+    <string name="remove_radio_title">移除车载设备</string>
+    <string name="remove_radio_message">确定移除 %1$s 吗？该设备已保存的所有位置也将一并删除。</string>
+    <string name="remove">移除</string>
+    <string name="cancel">取消</string>
+    <string name="add">添加</string>
+    <string name="permissions_denied">缺少权限（位置信息或蓝牙）。请在设置中启用，应用才能完整运行。</string>
+
+    <!-- 蓝牙设备对话框 -->
+    <string name="bonded_status">这些是你蓝牙中的设备。点击属于你汽车车载蓝牙的那个以添加。</string>
+    <string name="bonded_empty">未在蓝牙中找到任何设备。如果你有车载蓝牙，请先在「设置 → 蓝牙」中与它配对。</string>
+    <string name="bonded_permission">缺少蓝牙权限。请授予该权限（或在设置中启用），才能查看你的设备。</string>
+
+    <!-- 名称对话框 -->
+    <string name="name_radio_title">车载设备名称</string>
+    <string name="name_radio_message">「%1$s」属于哪辆车？如果你想用其他方式识别它，可以修改名称。</string>
+    <string name="radio_name_hint">名称（例如「家用车」）</string>
+
+    <!-- 位置屏幕 -->
+    <string name="locations_title">停车位置</string>
+    <string name="locations_hint">点击一个位置即可在 Google 地图中查看，并决定是否启动导航。</string>
+    <string name="locations_empty">该设备尚未断开过连接。\n断开后，它的位置将显示在这里。</string>
+    <string name="location_when">%1$s\n%2$s</string>
+    <string name="no_position_title">无位置信息</string>
+    <string name="no_position_saved">此次断开未保存位置（缺少位置权限，或 GPS 未能定位）。</string>
+    <string name="location_recovered">估算：断开时应用已被关闭（无位置信息）</string>
+    <string name="recovered_explained">此次断开连接当时无法记录：应用被强制关闭（例如从最近任务中滑掉），而 Android 不允许此时记录。所示时间为大约值（最后确认的连接时间），且没有位置信息：此后手机可能已随汽车一起移动过。</string>
+    <string name="no_maps_available">没有可用的地图应用来查看该位置。</string>
+
+    <!-- 帮助屏幕 -->
+    <string name="help_title">帮助</string>
+
+    <!-- 后台服务与通知（任务 4 和 5） -->
+    <string name="channel_watch_name">停车记录</string>
+    <string name="channel_watch_desc">显示应用正在关注你的车载设备的断开连接。使记录功能在应用关闭后仍能运行。</string>
+    <string name="channel_result_name">已保存的位置</string>
+    <string name="channel_result_desc">当车载设备断开连接并保存其位置时发出提醒。</string>
+    <string name="watch_text_watching">正在监听你的车载蓝牙。点击打开应用。</string>
+    <string name="watch_text_connected">已连接到 %1$s — 断开时将记录停车位置。</string>
+    <string name="watch_text_saved">已保存 %1$s 的位置 ✓</string>
+    <string name="saved_title">已保存停车位置</string>
+    <string name="saved_text">「%1$s」断开连接时已保存其位置。点击查看地图。</string>
+    <string name="saved_text_no_pos">「%1$s」已断开，但 GPS 未能定位。点击查看详细信息。</string>
+    <string name="saved_text_recovered">「%1$s」在应用关闭时断开。时间大约且无位置信息。点击查看详细信息。</string>
+
+    <!-- 电池优化对话框 -->
+    <string name="battery_dialog_title">让记录功能保持运行</string>
+    <string name="battery_dialog_message">为了即使在应用关闭时也能保存停车位置，Where\'s my car! 需要在后台保持运行。\n\n许多手机（Blackview、小米、三星……）会关闭后台应用，这样就无法记录断开连接。\n\n请在「设置 → 电池」中将 Where\'s my car! 设为无限制 / 不受电池优化。你会看到一条常驻通知：这是让 Android 允许应用继续工作的代价。\n\n要打开电池设置吗？</string>
+    <string name="battery_dialog_open">打开设置</string>
+
+    <!-- 「选项」菜单（v0.3.5）：顶栏中一个按钮汇总四项 -->
+    <string name="options">选项</string>
+    <string name="language">语言</string>
+    <string name="language_system">系统语言</string>
+
+    <!-- 「检查配置」对话框（v0.3.2） -->
+    <string name="check">检查</string>
+    <string name="check_title">检查配置</string>
+    <string name="check_message">点击某项设置即可在系统设置中打开对应页面。\n%1$s 正常 · %2$s 需要修复</string>
+    <string name="check_battery">%1$s 已豁免电池优化（Android 不会在后台关闭它）</string>
+    <string name="check_location_switch">%1$s 手机定位已开启（GPS 或网络）</string>
+    <string name="check_location_perm">%1$s 应用已获授位置权限</string>
+    <string name="check_notifications">%1$s 已允许通知（保存提醒和常驻通知）</string>
+    <string name="check_service_ok">%1$s 记录服务正在运行</string>
+    <string name="check_service_dead">%1$s 服务已停止 — 点击以启动</string>
+    <string name="check_service_noradios">• 服务已停止（没有已添加的车载设备：无需监听任何设备）</string>
+    <string name="check_background_perm">%1$s 「始终允许」位置权限（屏幕熄灭时必不可少）</string>
+    <string name="close">关闭</string>
+
+    <!-- 后台位置权限的一次性对话框（v0.3.3） -->
+    <string name="bg_location_title">「始终允许」位置权限</string>
+    <string name="bg_location_message">Where\'s my car! 会收集位置数据，用于记录你把车停在哪里，即使在应用已关闭或未使用时也是如此。\n\n为了在你已经离开汽车时（屏幕熄灭、应用在后台）仍知道你停在哪里，Where\'s my car! 需要「始终允许」的位置权限。没有它，Android 会拒绝一切新的定位：应用只能保存系统缓存的最后位置（可能是行车途中的，而且有时并不新鲜）。\n\n应用不会追踪你：只在汽车蓝牙断开的那一刻前后约 20 秒内请求位置。\n\n现在授予吗？</string>
+    <string name="bg_location_allow">授予</string>
+
+    <!-- v0.4.1：隐私政策必须在应用内可访问（后台定位声明要求，Help 9799150）。 -->
+    <string name="privacy_policy_title">隐私政策</string>
+    <string name="not_now">稍后</string>
+
+    <!-- 车辆照片 (v0.3.6) -->
+    <string name="photo_title">车辆照片</string>
+    <string name="photo_none">这辆车还没有照片。\n点按「拍照」即可添加一张。</string>
+    <string name="photo_take">拍照</string>
+    <string name="photo_change">更换照片</string>
+    <string name="photo_open">查看车辆照片</string>
+    <string name="photo_open_named">查看 %1$s 的照片</string>
+    <string name="photo_add_named">为 %1$s 添加照片</string>
+    <string name="photo_actions">你想对照片做什么？</string>
+    <string name="photo_change_camera">拍一张新照片</string>
+    <string name="photo_change_gallery">从图库中选择</string>
+    <string name="photo_delete">删除照片</string>
+    <string name="photo_delete_title">删除照片</string>
+    <string name="photo_delete_message">删除 %1$s 的照片？你可以随时再添加一张。</string>
+    <string name="photo_invalid_title">无法使用该图片</string>
+    <string name="photo_invalid_message">无法读取所选图片（格式不受支持或文件已损坏）。请换一张，或拍一张新照片。</string>
+
+    <string name="help_text">每个按钮和字段都有什么作用？\n\n主屏幕\n• 「添加车载蓝牙」：打开你蓝牙中的设备列表（与你在「设置 → 蓝牙」中看到的一致）。选择属于你汽车的车载收音机或蓝牙。\n• 「检查」：实时检查关键设置（电池、定位、权限、通知和记录服务），并直接带你到系统设置中对应的页面来修复缺失项。\n• 「选项」：打开一个菜单，包含「检查」「添加车载蓝牙」「语言」和「帮助」。「语言」只更改本应用的语言（不更改手机的语言）；「系统语言」则重新跟随手机的语言。\n• 列表中的每张卡片显示设备名称、MAC 地址以及上次断开连接的时间。\n• 每张卡片的右侧都有一个缩略图：该车的照片；若还没有照片，则是一辆小车图标，每辆车颜色各不相同。点按缩略图可放大查看照片；在那里你可以用相机拍一张新照片、从图库中选择一张，或将其删除。\n• 卡片上的绿点：表示该设备的蓝牙当前已连接（你正在车上）。已连接的设备会排到列表最前；一旦断开，它就回到原来的位置。\n• 轻触卡片：打开该车的已保存位置列表（从最新到最早）。\n• 长按卡片：询问是否删除它（连同其所有位置），并要求你确认。\n\n「添加车载蓝牙」对话框\n• 显示你蓝牙中的设备。点击属于车载蓝牙的那个以继续。\n• 如果显示「未找到任何设备」，请先在「设置 → 蓝牙」中与车载设备配对。\n\n「车载设备名称」对话框\n• 文本框默认填入蓝牙设备的名称。如果你想用其他方式识别它，可以修改名称（例如「家用车」）。「添加」保存该设备；「取消」则关闭。\n\n「停车位置」屏幕\n• 列出设备断开连接的时刻，从最新到最早。第一条就是最近一次断开：通常就是你停车的地方。\n• 每条记录显示距今多久、日期和时间，以及坐标（如果 GPS 未能定位则显示「无位置信息」）。\n• 点击一条记录：Google 地图会打开并标记该位置。是否启动导航由你决定。\n\n应用关闭时如何记录\n• 应用会运行一个后台服务，并显示一条常驻通知（「正在监听你的车载蓝牙…」/「已连接到 … — 断开时将记录停车位置」）。这条通知必不可少：它保证 Android 不会关闭应用而丢失断开连接事件。移除所有车载设备后，通知会自动消失。\n• 当已添加的设备断开连接时，会弹出提醒：「已保存停车位置」。点击它，Google 地图会带标记打开（效果与在位置屏幕中点击该记录相同）。\n• 设备断开时，应用会尝试定位几秒钟（GPS + 网络，并保持处理器清醒一段时间）：否则在屏幕刚熄灭时手机无法定位，该事件就会成为「无位置信息」。\n• 要在屏幕熄灭时仍能定位，Android 要求把位置权限设为「始终允许」：应用会在第一次运行时请求（「检查」按钮也会核查它）。没有它，系统会拒绝后台的新定位，只剩下行车途中缓存的最后位置。应用不会追踪你：只在设备断开时查看几秒钟的位置。\n• 重要：许多手机（Blackview、小米、三星……）会关闭后台应用，这样就无法保存断开连接记录。请将应用从电池优化中排除：设置 → 电池 → Where\'s my car! → 无限制 / 不优化。第一次打开应用时，它会通过快捷方式引导你完成此操作。\n• 应用有意不出现在最近任务列表中：这样就没有人能把它滑掉——许多手机（Blackview……）在滑掉时会真正关闭应用并终止记录。请始终从图标重新打开它；后台服务与该页面无关，会继续运行。\n• 如果设备在应用被强制关闭期间断开连接，重新打开应用时会弹出提醒：「在应用关闭时断开」。会保存一条估算记录（最后确认连接的时间，没有位置信息：手机此后可能已随你移动）。这是紧急补救：可靠地记录每次断开及其真实位置的方法，是让应用保持存活（豁免电池优化；「检查」按钮会核查所有这些项）。\n\n使用示例\n1. 添加车载设备：「添加车载蓝牙」→ 点击你汽车的蓝牙 → 起个名字（例如「家用车」）→ 「添加」。此后每当该设备断开，应用都会保存手机所在的位置。\n2. 删除车载设备：长按其卡片 → 「移除」（该设备及其所有位置都会消失）。\n3. 查看最近位置：点击卡片 → 列表第一条就是最新的。\n4. 去找车：点击最新的记录 → Google 地图带标记打开 → 点按「路线」/「前往」导航到那里。\n5. 下车时：当设备断开时会弹出「已保存位置」提醒；点击它，地图会显示你把车停在了哪里。\n\n隐私\nWhere\'s my car! 会收集位置数据，用于记录你把车停在哪里，即使在应用已关闭或未使用时也是如此。所有数据都只留在你的手机上：本应用没有服务器、没有分析、没有广告。\n隐私政策：https://jcmcharro.github.io/where-s-my-car-/\n</string>
+</resources>

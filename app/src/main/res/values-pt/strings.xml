@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_radio">Adicionar rádio</string>
+    <string name="help">Ajuda</string>
+    <string name="empty_list">Ainda não há rádios marcadas.\nToque em «Adicionar rádio» e escolha um dos seus dispositivos Bluetooth.</string>
+    <string name="last_disconnection">Última desconexão: %1$s</string>
+    <string name="no_disconnection_yet">Ainda sem desconexões registadas</string>
+    <string name="remove_radio_title">Remover rádio</string>
+    <string name="remove_radio_message">Remover %1$s? Todas as localizações guardadas deste rádio serão igualmente apagadas.</string>
+    <string name="remove">Remover</string>
+    <string name="cancel">Cancelar</string>
+    <string name="add">Adicionar</string>
+    <string name="permissions_denied">Faltam permissões (localização ou Bluetooth). Ative-as nas Definições para a app funcionar por completo.</string>
+
+    <!-- Diálogo de dispositivos Bluetooth -->
+    <string name="bonded_status">Dispositivos do seu Bluetooth. Toque no que for o rádio do seu carro para o adicionar.</string>
+    <string name="bonded_empty">Não foi encontrado nenhum dispositivo no seu Bluetooth. Se tem um rádio, emparelhe-o primeiro em Definições → Bluetooth.</string>
+    <string name="bonded_permission">Falta a permissão de Bluetooth. Conceda a permissão (ou ative-a nas Definições) para poder ver os seus dispositivos.</string>
+
+    <!-- Diálogo de nome -->
+    <string name="name_radio_title">Nome do rádio</string>
+    <string name="name_radio_message">A que carro pertence «%1$s»? Altere o nome se quiser identificá-lo de outra forma.</string>
+    <string name="radio_name_hint">Nome (p. ex. Carro de casa)</string>
+
+    <!-- Ecrã de localizações -->
+    <string name="locations_title">Localizações</string>
+    <string name="locations_hint">Toque numa localização para a ver no Google Maps e decidir se inicia a navegação.</string>
+    <string name="locations_empty">Este rádio ainda não se desconectou.\nQuando o fizer, a sua localização aparecerá aqui.</string>
+    <string name="location_when">%1$s\n%2$s</string>
+    <string name="no_position_title">Sem posição</string>
+    <string name="no_position_saved">Esta desconexão não guardou posição (falta a permissão de localização ou o GPS não tinha fixo).</string>
+    <string name="location_recovered">Aproximada: a app estava fechada (sem posição)</string>
+    <string name="recovered_explained">Esta desconexão NÃO pôde ser registada no momento: a app foi encerrada à força (p. ex. ao arrastá-la das apps recentes) e o Android não permite gravar. A hora indicada é aproximada (última ligação confirmada) e não há posição: o telemóvel pode ter viajado com o carro desde então.</string>
+    <string name="no_maps_available">Não há nenhuma app de mapas disponível para ver a localização.</string>
+
+    <!-- Ecrã de ajuda -->
+    <string name="help_title">Ajuda</string>
+
+    <!-- Serviço em segundo plano e notificações (tarefas 4 e 5) -->
+    <string name="channel_watch_name">Registo de estacionamento</string>
+    <string name="channel_watch_desc">Mostra que a app está atenta às desconexões das suas rádios. Mantém o registo a funcionar com a app fechada.</string>
+    <string name="channel_result_name">Localizações guardadas</string>
+    <string name="channel_result_desc">Avisa quando a localização de um rádio é guardada ao desconectar-se.</string>
+    <string name="watch_text_watching">Atento às suas rádios do carro. Toque para abrir a app.</string>
+    <string name="watch_text_connected">Ligado a %1$s — a registar o estacionamento ao desconectar.</string>
+    <string name="watch_text_saved">Localização de %1$s guardada ✓</string>
+    <string name="saved_title">Localização do carro guardada</string>
+    <string name="saved_text">A localização de «%1$s» foi guardada ao desconectar-se. Toque para a ver no mapa.</string>
+    <string name="saved_text_no_pos">«%1$s» desconectou-se, mas o GPS não tinha posição. Toque para ver o detalhe.</string>
+    <string name="saved_text_recovered">«%1$s» desconectou-se com a app fechada. Hora aproximada e sem posição. Toque para ver o detalhe.</string>
+
+    <!-- Diálogo de otimização de bateria -->
+    <string name="battery_dialog_title">Mantenha o registo ativo</string>
+    <string name="battery_dialog_message">Para guardar a localização do carro mesmo com a app fechada, o Where\'s my car! precisa de manter-se ativo em segundo plano.\n\nMuitos telemóveis (Blackview, Xiaomi, Samsung…) fecham as apps em segundo plano e, nesse caso, NÃO é possível registar as desconexões.\n\nEm «Definições → Bateria», defina o Where\'s my car! sem restrição / isento de otimização. Verá uma notificação permanente: é o preço de o Android deixar a app trabalhar.\n\nAbrir as definições de bateria?</string>
+    <string name="battery_dialog_open">Abrir definições</string>
+
+    <!-- Menu «Opções» (v0.3.5): um só botão no cabeçalho agrupa os quatro -->
+    <string name="options">Opções</string>
+    <string name="language">Idioma</string>
+    <string name="language_system">Idioma do sistema</string>
+
+    <!-- Diálogo «Verificar configurações» (v0.3.2) -->
+    <string name="check">Verificar</string>
+    <string name="check_title">Verificar configurações</string>
+    <string name="check_message">Toque numa definição para abrir o respetivo ecrã nas Definições.\n%1$s correto · %2$s é preciso corrigir</string>
+    <string name="check_battery">%1$s Isento da otimização de bateria (o Android não o fecha em segundo plano)</string>
+    <string name="check_location_switch">%1$s Localização do telemóvel ativada (GPS ou redes)</string>
+    <string name="check_location_perm">%1$s Permissão de localização concedida à app</string>
+    <string name="check_notifications">%1$s Notificações permitidas (aviso de gravação e notificação permanente)</string>
+    <string name="check_service_ok">%1$s Serviço de registo em execução</string>
+    <string name="check_service_dead">%1$s Serviço parado — toque-o para o iniciar</string>
+    <string name="check_service_noradios">• Serviço parado (não há rádios marcadas: nada para vigiar)</string>
+    <string name="check_background_perm">%1$s Permissão de localização «sempre permitida» (com o ecrã desligado é imprescindível)</string>
+    <string name="close">Fechar</string>
+
+    <!-- Diálogo one-shot da permissão de localização em segundo plano (v0.3.3) -->
+    <string name="bg_location_title">Localização «sempre permitida»</string>
+    <string name="bg_location_message">O Where\'s my car! recolhe dados de localização para guardar onde estacionou, mesmo quando a aplicação está fechada ou não está a ser utilizada.\n\nPara saber onde estacionou quando JÁ está fora do carro (ecrã desligado, app em segundo plano), o Where\'s my car! precisa da permissão de localização «Permitir o acesso durante todo o tempo». Sem ela, o Android recusa qualquer posição nova: a app só poderia guardar a última posição que o sistema tivesse em cache (a do trajeto, que por vezes não está atualizada).\n\nA app NÃO o rastreia: apenas pede a posição durante cerca de 20 segundos, no momento exato em que o rádio do carro se desconecta.\n\nConceder agora?</string>
+    <string name="bg_location_allow">Conceder</string>
+
+    <!-- v0.4.1: a política de privacidade tem de ser acessível DENTRO da app
+         (requisito da declaração de localização em segundo plano, Help 9799150). -->
+    <string name="privacy_policy_title">Política de privacidade</string>
+    <string name="not_now">Agora não</string>
+
+    <!-- Foto do carro (v0.3.6) -->
+    <string name="photo_title">Foto do carro</string>
+    <string name="photo_none">Este carro ainda não tem foto.\nToque em «Tirar uma foto» para adicionar uma.</string>
+    <string name="photo_take">Tirar uma foto</string>
+    <string name="photo_change">Mudar a foto</string>
+    <string name="photo_open">Ver a foto do carro</string>
+    <string name="photo_open_named">Ver a foto de %1$s</string>
+    <string name="photo_add_named">Adicionar uma foto a %1$s</string>
+    <string name="photo_actions">O que quer fazer com a foto?</string>
+    <string name="photo_change_camera">Tirar uma foto nova</string>
+    <string name="photo_change_gallery">Escolher da galeria</string>
+    <string name="photo_delete">Apagar a foto</string>
+    <string name="photo_delete_title">Apagar foto</string>
+    <string name="photo_delete_message">Apagar a foto de %1$s? Poderá adicionar outra quando quiser.</string>
+    <string name="photo_invalid_title">Não foi possível usar a imagem</string>
+    <string name="photo_invalid_message">A imagem escolhida não pôde ser lida (formato não suportado ou arquivo danificado). Tente outra ou tire uma foto nova.</string>
+
+    <string name="help_text">O QUE FAZ CADA BOTÃO E CADA CAMPO?\n\nECRÃ PRINCIPAL\n• «Adicionar rádio»: abre a lista de dispositivos do seu Bluetooth (a mesma que vê em Definições → Bluetooth). Escolha o que for o rádio ou o Bluetooth do seu carro.\n• «Verificar»: revê em direto as definições críticas (bateria, localização, permissões, notificações e o serviço de registo) e leva-o ao ecrã exato das Definições para corrigir o que faltar.\n• «Opções»: abre um menu com «Verificar», «Adicionar rádio», «Idioma» e «Ajuda». «Idioma» altera apenas o idioma da aplicação (não o do telefone); «Idioma do sistema» volta a seguir o do telefone.\n• Cada cartão da lista mostra o nome do rádio, o seu endereço MAC e quando se desconectou pela última vez.\n• À direita de cada cartão há uma miniatura: a foto desse carro ou, se ainda não tiver foto, um carrinho de uma cor diferente para cada carro. Toque na miniatura para ver a foto em grande; aí pode tirar uma foto nova com a câmara, escolher uma da galeria ou apagá-la.\n• Ponto verde num cartão: o Bluetooth desse rádio está ligado agora mesmo (está no carro). O rádio ligado sobe para o primeiro lugar da lista; assim que se desconecta, volta ao seu lugar.\n• Toque simples num cartão: abre a lista de localizações guardadas desse carro (da mais recente para a mais antiga).\n• Toque longo num cartão: pergunta se o quer eliminar (juntamente com todas as suas localizações) e pede confirmação.\n\nDIÁLOGO «ADICIONAR RÁDIO»\n• Mostra os dispositivos do seu Bluetooth. Toque no que for o rádio para continuar.\n• Se aparecer «Não foi encontrado nenhum dispositivo», emparelhe primeiro o rádio em Definições → Bluetooth.\n\nDIÁLOGO «NOME DO RÁDIO»\n• Caixa de texto com o nome do dispositivo Bluetooth por predefinição. Altere o nome se quiser identificá-lo de outra forma (p. ex. «Carro de casa»). «Adicionar» guarda o rádio; «Cancelar» fecha.\n\nECRÃ «LOCALIZAÇÕES»\n• Lista dos momentos em que o rádio se desconectou, da mais recente para a mais antiga. A primeira é a última desconexão: normalmente é onde estacionou o carro.\n• Cada entrada mostra há quanto tempo foi, a data e a hora, e as coordenadas (ou «Sem posição» se o GPS não tinha fixo).\n• Toque numa entrada: abre-se o Google Maps com a localização marcada. A partir daí, decide se inicia a navegação.\n\nCOMO É QUE A APP REGISTA COM A APP FECHADA\n• A app mantém um serviço em segundo plano com uma notificação permanente («Atento às suas rádios…» / «Ligado a … — a registar o estacionamento»). Essa notificação é obrigatória: é ela que garante que o Android não feche a app e se percam desconexões. Ao remover todas as rádios, a notificação desaparece sozinha.\n• Quando um rádio marcado se desconecta, soa um aviso: «Localização do carro guardada». Toque-o e abre-se o Google Maps com o marcador (funciona exatamente da mesma forma que tocar na entrada no ecrã das localizações).\n• Ao desconectar-se um rádio, a app procura a posição durante alguns segundos (GPS + redes, com o processador ativo durante algum tempo): sem isso, com o ecrã acabado de desligar o telemóvel não dá fixo e o evento ficaria «Sem posição».\n• Para poder procurar essa posição com o ecrã desligado, o Android exige a permissão de localização «Permitir o acesso durante todo o tempo»: a app pede-a da primeira vez (e o botão «Verificar» revê isso). Sem ela, o sistema recusa as posições novas em segundo plano e só ficaria a última posição em cache do trajeto. A app NÃO rastreia: apenas consulta a posição uns segundos ao desconectar-se o rádio.\n• IMPORTANTE: muitos telemóveis (Blackview, Xiaomi, Samsung…) fecham as apps em segundo plano e, nesse caso, NÃO se guardam desconexões. Exclua a app da otimização de bateria: Definições → Bateria → Where\'s my car! → Sem restrição / Não otimizar. Da primeira vez que abrir a app, será proposto fazê-lo com um atalho.\n• A app de propósito NÃO aparece na lista de apps recentes: assim ninguém a pode arrastar, e muitos telemóveis (Blackview…) ao arrastá-la fecham-na de vez e matam o registo. Reabra-a sempre a partir do seu ícone; o serviço em segundo plano é independente desse ecrã e continua vivo.\n• Se o rádio se desconectar enquanto a app foi encerrada à força, ao voltar a abri-la soará um aviso: «desconectou-se com a app fechada». É guardada uma entrada APROXIMADA (hora da última ligação confirmada, sem posição: o telemóvel já pode ter viajado consigo). É uma recuperação de emergência: a forma fiável de registar cada desconexão com a sua localização real é manter a app viva (isenta da otimização de bateria; o botão «Verificar» revê tudo isto).\n\nEXEMPLOS DE UTILIZAÇÃO\n1. Adicionar um rádio: «Adicionar rádio» → toque no Bluetooth do seu carro → dê-lhe um nome (p. ex. «Carro de casa») → «Adicionar». A partir de agora, sempre que esse rádio se desconectar, a app guarda onde estava o telemóvel.\n2. Eliminar um rádio: toque longo no respetivo cartão → «Remover» (desaparece o rádio e as suas localizações).\n3. Ver a última localização: toque no cartão → a primeira entrada da lista é a mais recente.\n4. Ir procurar o carro: toque na entrada mais recente → abre-se o Google Maps com o marcador → prima «Rotas»/«Como chegar» para o levar até lá.\n5. Ao sair do carro: quando o rádio se desconectar, soará o aviso «Localização guardada»; toque-o e o Maps mostrar-lhe-á onde o deixou.\n\nPRIVACIDADE\nO Where\'s my car! recolhe dados de localização para guardar onde estacionou, mesmo quando a aplicação está fechada ou não está a ser utilizada. Tudo fica no seu telemóvel: a aplicação não tem servidores, analítica nem publicidade.\nPolítica de privacidade: https://jcmcharro.github.io/where-s-my-car-/\n</string>
+</resources>

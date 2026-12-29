@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rutas compartidas por el FileProvider (v0.3.6). La app es la ÚNICA emisora y
+     la única receptora de la URI de la captura: <cache-path> cubre
+     cacheDir/captures, donde la cámara escribe la foto antes de normalizarla.
+     filesDir/photos nunca se comparte (solo lo lee la app). -->
+<paths>
+    <cache-path
+        name="captures"
+        path="captures/" />
+</paths>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Diálogo de lista genérico (v0.3.5/v0.3.6): setItems del builder NO pinta en
+     el Blackview, así que todos los menús de la app usan este ListView propio
+     con setView. Lo usan «Opciones» (MainActivity) y las acciones de la foto
+     (PhotoViewActivity). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingTop="8dp">
+
+    <ListView
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Explicita (antes se heredaba de FINE): algunos fabricantes la degradan a
+         «solo en primer plano» y conviene verla y poder pedirla aparte. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Ubicación en segundo plano (v0.3.3): buscar la posición EN EL MOMENTO de la
+         desconexión con la pantalla apagada (fuera del coche) es, por definición,
+         acceso en segundo plano; sin este permiso el sistema deniega cualquier fix
+         nuevo para la app en background y el evento queda «Sin posición» (verificado
+         en el BL8800: fixes frescos del sistema, cero entregas a la app). -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Mantener el CPU despierto ~20 s mientras el GPS toma fix tras bajar del coche
+         (con la pantalla apagada el CPU se suspende y ningún proveedor entrega nada). -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Servicio en primer plano que mantiene vivo el registro de desconexiones
+         (tarea 4). El tipo connectedDevice es obligatorio en Android 14+; los
+         permisos _DERIVED/_CONNECTED_DEVICE sobran en ≤33 pero se declaran para
+         dispositivos futuros. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- Relanzar el servicio al encender el teléfono o tras actualizar la app. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Aviso de «ubicación guardada» (tarea 5); solo lo pide Android 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- Google Maps nativo (solo se consulta para abrirlo, nunca se embebe).
+         v0.3.6: visibilidad de paquetes (API 30+) para la cámara y el selector de
+         imágenes — sin estos <intent>, resolveActivity no ve ninguna app y el
+         launch revienta con ActivityNotFoundException en el BL8800. -->
+    <queries>
+        <package android:name="com.google.android.apps.maps" />
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT" />
+            <data android:mimeType="image/*" />
+        </intent>
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WheresMyCar">
+
+        <!-- Idioma in-app (v0.3.5): en API 33+ el sistema persiste y propaga la
+             selección de LanguageDialog (autoStoreLocales) y la muestra incluso en
+             Ajustes → Idiomas; en API 30-32 (BL8800) appcompat lo gestiona igual
+             con la misma API. Sin esto, la lista del sistema (Ajustes → Idiomas de
+             la app) no existiría: el selector interno la refleja al abrirla. -->
+        <service
+            android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
+            android:enabled="false"
+            android:exported="false">
+            <meta-data
+                android:name="autoStoreLocales"
+                android:value="true" />
+        </service>
+
+        <!-- excludeFromRecents: fuera del historial de recientes para que nadie
+             la deslice y el launcher la fuerce a cerrarse (Blackview hace un
+             stop real que mata el servicio y deshabilita el FallbackReceiver).
+             Sigue relanzándose desde el icono; el servicio en primer plano es un
+             componente independiente y no se ve afectado. -->
+        <activity
+            android:name=".MainActivity"
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LocationsActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:label="@string/locations_title" />
+
+        <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:label="@string/help_title" />
+
+        <!-- Foto del coche en grande (v0.3.6): la abre la miniatura de la tarjeta;
+             desde ahí se cambia (cámara/galería) o se borra. -->
+        <activity
+            android:name=".PhotoViewActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity"
+            android:label="@string/photo_title" />
+
+        <!-- v0.3.6: la cámara (ACTION_IMAGE_CAPTURE) necesita una URI de contenido
+             para escribir la foto; no se puede pasar un file:// (la cámara, otro
+             uid, no tiene permiso y FileUriExposedException lo prohíbe). authorities
+             = pkg + ".photos" (lo usa PhotoViewActivity con getUriForFile). -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.photos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Servicio vigilante (tarea 4): notificación permanente mientras
+             cuida las desconexiones; ver ParkingWatchService. -->
+        <service
+            android:name=".bluetooth.ParkingWatchService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!-- Red de seguridad: si el proceso está muerto, el sistema despierta a
+             la app SOLO si el receiver es exported="true" (el broadcast lo envía
+             el uid com.android.bluetooth; si no, "Permission Denial ... is not
+             exported") y registra la desconexión él mismo si el servicio no
+             llegara a tiempo. Además reasegura el servicio en cada ACL. -->
+        <receiver
+            android:name=".bluetooth.FallbackReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.bluetooth.device.action.ACL_DISCONNECTED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Relanza el servicio al encender el teléfono o tras actualizar la app
+             (exenciones conocidas para arrancar un servicio en primer plano). -->
+        <receiver
+            android:name=".bluetooth.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

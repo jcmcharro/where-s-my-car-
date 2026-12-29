@@ -1,0 +1,62 @@
+name: nightly
+
+# Build nocturna para quien ayude a probar/desarrollar la app.
+# Publica el APK (firmado con la clave de subida) en la release rodante «nightly».
+# Secretos requeridos (Settings → Secrets and variables → Actions):
+#   WMC_KEYSTORE_BASE64   base64 de keys/upload-keystore.jks
+#   WMC_STORE_PASSWORD    storePassword de keystore.properties
+#   WMC_KEY_ALIAS         keyAlias
+#   WMC_KEY_PASSWORD      keyPassword
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * *'  # 03:30 UTC (~04:30 hora española)
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Restore upload keystore
+        env:
+          KS_B64: ${{ secrets.WMC_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.WMC_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.WMC_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.WMC_KEY_PASSWORD }}
+        run: |
+          mkdir -p keys
+          echo "$KS_B64" | base64 -d > keys/upload-keystore.jks
+          {
+            echo "storeFile=keys/upload-keystore.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+
+      - name: Build signed release APK
+        run: ./gradlew assembleRelease --no-daemon -Pnightly="$(date -u +%Y%m%d)"
+
+      - name: Publish nightly release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nightly
+          name: Nightly build
+          prerelease: true
+          body: |
+            Build automática de `main` — ${{ github.sha }}
+
+            Instalación: descarga el APK y ábrelo en el teléfono (permite
+            «orígenes desconocidos» si Android lo pide). Para que la función
+            principal no pierda desconexiones, exime la app de la optimización
+            de batería.
+          files: app/build/outputs/apk/release/app-release.apk
+          fail_on_unmatched_files: true

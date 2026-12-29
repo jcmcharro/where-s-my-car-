@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.cxx/
+captures/
+
+# arte generado
+art/__pycache__/
+
+# APKs/copias para enviar a terceros (generados, no versionar)
+para-enviar/
+
+# firma de subida (NUNCA versionar)
+keys/
+keystore.properties
