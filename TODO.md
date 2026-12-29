@@ -1,5 +1,14 @@
 # ToDo — "Where's my car!" (próximas sesiones)
 
+## 0. Revisar capturas y `HANDOFF.md` antes de publicar — ⏳ PENDIENTE (2026-12-29)
+- El usuario pidió anotar que hay que **revisar las capturas de Play y `HANDOFF.md`**: el
+  `HANDOFF.md` público llevaba el **número de serie** del BL8800 Pro (redactado a
+  `BL8800PE…03011` el 2026-12-29 en las dos apariciones). Verificar que no quede ningún
+  identificador personal (serie, IMEI, MACs reales, coordenadas) en capturas ni docs.
+- **Ojo**: las capturas de `art/play/` son las de la 0.4.0 (2026-11-25); al publicar la ficha
+  conviene **recapturar con la 0.4.1** (muestra el aviso de divulgación y el enlace a la
+  política) y repasarlas antes de subirlas a Play Console.
+
 > Creado 2026-11-10; actualizado 2026-11-24. La app actual es la **0.4.0** (versionCode 10,
 > Android 17/API 37 — ver §2/§3 y `HANDOFF.md`); arquitectura y evidencia de verificación en
 > `HANDOFF.md`. Estas tareas son lo que queda **por desarrollar**, NO cambios pendientes de la

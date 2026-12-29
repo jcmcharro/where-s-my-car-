@@ -443,7 +443,7 @@ reconoce; mismo patrón ya usado en `ConnectionStatus.kt`). Arreglado con
 ## Verificación de v0.4.0 (2026-11-25, BL8800 Pro por adb) ✅ instalada con datos restaurados
 
 Instalada y verificada **en el BL8800 Pro** (Blackview, Android 11/API 30, serial
-`BL8800PEEA0003011` — el mismo de siempre; `getprop` aclara el modelo exacto). **OJO**: con
+`BL8800PE…03011` — el mismo de siempre; `getprop` aclara el modelo exacto). **OJO**: con
 target 37 + keystore debug nuevo de esta máquina, `install -r` sobre la 0.3.6 dio
 `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (firmas distintas) → protocolo aplicado: `run-as tar` de
 `databases/ shared_prefs/ files/` → uninstall → install → restore (BD, prefs y ficheros OK).
@@ -876,7 +876,7 @@ La 0.3.1 quedó instalada y pusheada (`1562c1b`, main) con la BD limpia (solo ev
   adb start-server`. El BL8800 real es **BL8800Pro** (Android 11/API 30). Si el PC no enumera el
   teléfono en `lsusb`, el problema es físico (cable/puertos malos del conector — problema
   crónico del usuario).
-- Dispositivo: BL8800 (Blackview, Android 11/API 30, serial `BL8800PEEA0003011`), GMS + Maps
+- Dispositivo: BL8800 (Blackview, Android 11/API 30, serial `BL8800PE…03011`), GMS + Maps
   nativo instalados. El USB a veces cae (el teléfono se desconecta): `adb wait-for-device` +
   reintento; NO `adb reboot` (deja el patrón por delante); NUNCA force-stop de systemui; para
   quitar el flag de force-stop y relanzar:
