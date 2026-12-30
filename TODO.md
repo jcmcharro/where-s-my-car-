@@ -49,6 +49,11 @@ Implementado:
 - ✅ **La app está publicada en Play Store** (2026-12-30): el usuario la subió siguiendo las
   instrucciones de otro agente. La build subida es la **0.4.2** (versionCode 12), firmada con
   la clave de subida `93dbfe…8e97`; el AAB estaba en `para-enviar/wheres-my-car-0.4.2.aab`.
+- ✅ **v0.4.3 (versionCode 13) SUBIDA A PLAY (2026-12-30)**: fix del crash en Android 14+
+  (`SecurityException` al arrancar el FGS `connectedDevice` sin `BLUETOOTH_CONNECT`; la 0.4.2
+  crasheaba en instalación nueva — Samsung A56 y emulador api35). El usuario la subió a Play
+  Console y la envió a los testers. AAB: `para-enviar/wheres-my-car-0.4.3.aab` (firma
+  `93dbfe…8e97`); detalles y pruebas en `HANDOFF.md` §v0.4.3.
 - ✅ **Firma release**: keystore de subida `keys/upload-keystore.jks` (alias `upload`, RSA 2048,
   30 años) + `keystore.properties` con la contraseña; **ambos gitignorados, NUNCA versionar ni
   perder** (si se pierde, Play App Signing no deja sustituir la upload key sin recuperar cuenta).
