@@ -21,13 +21,13 @@ android {
         minSdk = 30
         // v0.4.0: objetivo Android 17 (API 37) — requisito para publicar en Play (2026).
         targetSdk = 37
-        versionCode = 12
+        versionCode = 13
         // Nightly (workflow .github/workflows/nightly.yml): -Pnightly=YYYYMMDD →
-        // versionName 0.4.2-nightly.YYYYMMDD. El versionCode se queda en 12 a
-        // propósito: así una release futura de Play (13) se puede instalar
+        // versionName 0.4.3-nightly.YYYYMMDD. El versionCode se queda en 13 a
+        // propósito: así una release futura de Play (14) se puede instalar
         // ENCIMA de cualquier nightly (Android solo permite subir el código).
         val nightlyTag = providers.gradleProperty("nightly").orNull
-        versionName = if (nightlyTag != null) "0.4.2-nightly.$nightlyTag" else "0.4.2"
+        versionName = if (nightlyTag != null) "0.4.3-nightly.$nightlyTag" else "0.4.3"
     }
 
     signingConfigs {

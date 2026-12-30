@@ -905,3 +905,56 @@ La 0.3.1 quedó instalada y pusheada (`1562c1b`, main) con la BD limpia (solo ev
 - `adb shell input text` sin espacios directos (usar `\ ` o keyevent 62); swipes lentos para
   scroll.
 - Dispositivos BT emparejados de interés: 27 en total (nombres/MACs omitidos por privacidad).
+
+## v0.4.3 (2026-12-30) — fix del crash en Android 14+ con instalación nueva
+
+**Síntoma**: la app se cerraba al abrirla en un Samsung A56 (Android 14+) instalada desde la
+prueba interna de Play, y se reprodujo en el emulador `api35` con el APK de 0.4.2. En el BL8800
+(Android 11) no se veía, y en el emulador no se vio al principio porque la app ya tenía permisos
+de antes (`adb install -r` los conserva; `adb install -g los concede todos).
+
+**Causa** (`traza.txt` en `~/omp/fallo-0.4.2/`): `MainActivity.onCreate` llama siempre a
+`ParkingWatchService.ensureService()`, antes de pedir permisos. `onStartCommand` hace
+`startForeground(..., FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE)` y Android 14+ exige tener YA
+concedido `BLUETOOTH_CONNECT`:
+
+    SecurityException: Starting FGS with type connectedDevice ... targetSDK=37 requires permissions
+
+**Fix** (5 puntos del encargo, `~/omp/fallo-0.4.2/ENCARGO.md`):
+1. `ParkingWatchService.ensureService()`: si `MainActivity.bluetoothListPermissionGranted(context)`
+   es falso, vuelve SIN llamar a `startForegroundService` (si se llama y luego no hay
+   `startForeground`, Android también cierra la app). Cubre a `MainActivity`, `BootReceiver`,
+   `FallbackReceiver` y la fila «servicio» de Comprobar.
+2. `onStartCommand`: capturar `SecurityException` en `startForeground` y hacer `stopSelf()` +
+   `START_NOT_STICKY`. Cubre que el permiso se retire con el servicio en marcha y el sistema lo
+   relance (START_STICKY).
+3. `permissionLauncher`: al volver, llamar a `ensureService(this)` para que la vigilancia empiece
+   en cuanto se concede el permiso.
+4. «Comprobar»: fila nueva para el permiso «Dispositivos cercanos» (`check_bt_connect`, 9 locales)
+   que lo pide directamente si falta.
+5. `versionCode 13` / `versionName 0.4.3`.
+
+**Red de seguridad extra** (no estaba en el encargo, la añadió el fix): `onCreate` del servicio
+también comprueba el permiso y hace `stopSelf()` si falta; `BootReceiver` y `FallbackReceiver`
+envuelven `ensureService` en `runCatching` (en Android 14+ el arranque desde background puede ser
+denegado con `ForegroundServiceStartNotAllowedException` y un receiver no debe reventar la app).
+
+**Pruebas (emulador `api35`, `adb uninstall` antes y `adb install` sin `-r` ni `-g`)** — todas ✅:
+- Instalación limpia y abrir: diálogo de batería, **0 crashes** en `logcat -b crash`.
+- **Control**: la 0.4.2 en las mismas condiciones **SÍ revienta** (SecurityException idéntico a
+  `traza.txt`) — la prueba estaba mirando bien.
+- Denegar todos los permisos («Not now»): la app sigue abierta, se puede cerrar y reabrir.
+- Conceder los permisos desde la app (diálogos del sistema): el servicio arranca con la
+  notificación fija (`isForeground=true`, canal `watch`) con una radio en la BD.
+- Quitar el permiso (`pm revoke … BLUETOOTH_CONNECT`) con el servicio en marcha y reabrir:
+  **0 crashes**; el sistema relanza el servicio (START_STICKY) y se auto-detiene limpiamente.
+- Reconceder el permiso: el servicio vuelve a arrancar con la radio de la BD.
+
+**Verificación de build**: `lintRelease` 0 errores (35 warnings), `versionCode='13'`,
+`versionName='0.4.3'`, firma SHA-256 `93dbfe…8e97` (clave de subida), **sin** `debuggable` en el
+manifest. Artefactos en `para-enviar/`: `wheres-my-car-0.4.3.apk` (sha256 `1ac98c6d…`) y
+`wheres-my-car-0.4.3.aab` (`1dbae80e…`).
+
+**Nota de testing**: para escribir la BD del dispositivo (restaurar radios) hizo falta una build
+`isDebuggable = true` temporal (la release no permite `run-as`); se revertió antes del build
+final y se verificó que el manifest del APK final no lleva `debuggable`.

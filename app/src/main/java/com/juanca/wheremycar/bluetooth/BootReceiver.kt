@@ -20,7 +20,12 @@ class BootReceiver : BroadcastReceiver() {
         when (intent.action) {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
-            -> ParkingWatchService.ensureService(context.applicationContext)
+            -> runCatching {
+                ParkingWatchService.ensureService(context.applicationContext)
+            }
+            // v0.4.3: en Android 14+ el arranque desde background puede ser
+            // denegado (ForegroundServiceStartNotAllowedException); no se
+            // puede dejar que un receiver reviente la app.
         }
     }
 }

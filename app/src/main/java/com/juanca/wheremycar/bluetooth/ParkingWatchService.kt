@@ -53,8 +53,20 @@ class ParkingWatchService : Service() {
         var running = false
             private set
 
-        /** Arranca el servicio si no lo está ya (idempotente). */
+        /**
+         * Arranca el servicio si no lo está ya (idempotente).
+         *
+         * v0.4.3: Android 14+ (targetSDK 37) exige tener YA concedido
+         * BLUETOOTH_CONNECT para un FGS con tipo CONNECTED_DEVICE; sin él,
+         * startForeground revienta con SecurityException y la app se cierra
+         * (crash reproducido en Samsung A56 / api35 con instalación nueva).
+         * Si falta el permiso NO se lanza el servicio: si se llamara a
+         * startForegroundService y luego no hubiera startForeground, Android
+         * también cierra la app. Cubre a MainActivity, BootReceiver,
+         * FallbackReceiver y la fila «servicio» de Comprobar.
+         */
         fun ensureService(context: Context) {
+            if (!MainActivity.bluetoothListPermissionGranted(context)) return
             ContextCompat.startForegroundService(
                 context,
                 Intent(context, ParkingWatchService::class.java),
@@ -82,6 +94,15 @@ class ParkingWatchService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        // v0.4.3: red de seguridad. Si el servicio se instancia sin el permiso
+        // de Bluetooth (p. ej. BootReceiver/FallbackReceiver lanzándolo desde
+        // background en Android 14+, donde startForegroundService() puede
+        // fallar con ForegroundServiceStartNotAllowedException), no hay nada
+        // que vigilar: se para limpiamente en vez de reventar.
+        if (!MainActivity.bluetoothListPermissionGranted(this)) {
+            stopSelf()
+            return
+        }
         running = true
         ParkingNotifications.ensureChannels(this)
         ContextCompat.registerReceiver(
@@ -103,15 +124,26 @@ class ParkingWatchService : Service() {
         // exige en <5 s o el sistema revienta la app (ANR/crash). START_STICKY:
         // si el sistema nos mata por memoria, nos relanza.
         renderNotification()
-        ServiceCompat.startForeground(
-            this,
-            ParkingNotifications.NOTIF_WATCH,
-            ParkingNotifications.watchNotification(this, currentWatchText()),
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-                ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
-            else
-                0,
-        )
+        try {
+            ServiceCompat.startForeground(
+                this,
+                ParkingNotifications.NOTIF_WATCH,
+                ParkingNotifications.watchNotification(this, currentWatchText()),
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+                    ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE
+                else
+                    0,
+            )
+        } catch (e: SecurityException) {
+            // v0.4.3: Android 14+ puede relanzarnos (START_STICKY) con el permiso
+            // de Bluetooth retirado con el servicio en marcha. Sin el permiso,
+            // startForeground revienta; nos auto-detenemos limpiamente en vez de
+            // tumbar la app. ensureService() ya no lanza sin permiso, pero el
+            // relanzamiento del sistema no pasa por ahí.
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+            stopSelf()
+            return START_NOT_STICKY
+        }
         scope.launch {
             if (db.markedRadioDao().count() == 0) {
                 // Sin radios marcadas no hay nada que vigilar.

@@ -82,6 +82,7 @@
     <string name="check_service_dead">%1$s Servicio parado — tócalo para arrancarlo</string>
     <string name="check_service_noradios">• Servicio parado (no hay radios marcadas: nada que vigilar)</string>
     <string name="check_background_perm">%1$s Permiso de ubicación «siempre permitido» (con la pantalla apagada es imprescindible)</string>
+    <string name="check_bt_connect">%1$s Permiso «Dispositivos cercanos» concedido (imprescindible para el registro en segundo plano)</string>
     <string name="close">Cerrar</string>
 
     <!-- Diálogo one-shot del permiso de ubicación en segundo plano (v0.3.3) -->

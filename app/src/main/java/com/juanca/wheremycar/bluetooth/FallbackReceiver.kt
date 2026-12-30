@@ -30,7 +30,10 @@ class FallbackReceiver : BroadcastReceiver() {
 
         // Asegurar que el vigilante vuelve a estar vivo (si está en background
         // y sin radios marcadas, el propio servicio se parará solo enseguida).
-        ParkingWatchService.ensureService(app)
+        // v0.4.3: en Android 14+ el arranque desde background puede ser
+        // denegado (ForegroundServiceStartNotAllowedException); no se puede
+        // dejar que un receiver reviente la app.
+        runCatching { ParkingWatchService.ensureService(app) }
 
         if (ParkingWatchService.running) return // el servicio ya lo gestiona
 

@@ -45,9 +45,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: RadioAdapter
 
     // El resultado no se usa tal cual: al volver del sistema se re-evalúa el
-    // one-shot de «siempre permitido» (obligatorio pedirlo en una segunda ronda).
+    // one-shot de «siempre permitido» (obligatorio pedirlo en una segunda ronda)
+    // y se reasegura el servicio vigilante (v0.4.3: ensureService no arranca sin
+    // BLUETOOTH_CONNECT; al concederse, la vigilancia debe empezar enseguida).
     private val permissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+            ParkingWatchService.ensureService(this)
             maybeShowBackgroundLocationDialog()
         }
 
@@ -265,6 +268,16 @@ class MainActivity : AppCompatActivity() {
                         null,
                     )
                 },
+            ),
+            // v0.4.3: sin «Dispositivos cercanos» (BLUETOOTH_CONNECT en API 31+)
+            // el servicio vigilante NO puede arrancar en Android 14+ (FGS
+            // CONNECTED_DEVICE lo exige); se pide directamente desde aquí.
+            Row(
+                getString(
+                    R.string.check_bt_connect,
+                    if (MainActivity.bluetoothListPermissionGranted(this)) "✅" else "❌",
+                ),
+                { requestBluetoothListPermission() },
             ),
             when {
                 serviceRunning -> Row(getString(R.string.check_service_ok, "✅"), null)
