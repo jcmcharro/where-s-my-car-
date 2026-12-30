@@ -98,7 +98,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        checkPermissions()
+        // El aviso de divulgación de segundo plano (v0.4.2) debe verse ANTES de
+        // pedir CUALQUIER permiso de ubicación, incluido el de primer plano.
+        // checkPermissions() NO se llama aquí: lo lanza el propio aviso al
+        // conceder (ver maybeShowLocationDisclosure).
         // Servicio vigilante (tarea 4): mantiene la app viva para registrar
         // desconexiones con la app cerrada.
         ParkingWatchService.ensureService(this)
@@ -347,10 +350,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Una sola vez (v0.3.3): el sistema niega TODAS las posiciones nuevas a la app
-     * en segundo plano sin el permiso «siempre permitido» (verificado en el BL8800:
-     * fixes frescos del sistema, cero entregas a la app con modo «en uso»). Se pide
-     * APARTE de los de primer plano (obligación de Android) y solo si ya los tiene.
+     * Aviso de divulgación destacado (v0.4.2, Help 9799150): se muestra ANTES de
+     * pedir CUALQUIER permiso de ubicación, incluido el de primer plano. Si el
+     * usuario no lo acepta («Ahora no»), NO se pide ningún permiso de ubicación
+     * en esa sesión; el aviso reaparece la próxima vez que se abra la app.
+     *
+     * Una sola vez por instalación (KEY_BG_PROMPTED): si ya se concedió o se
+     * rechazó conscientemente, no se vuelve a interromper.
      */
     private fun maybeShowBackgroundLocationDialog() {
         val prefs = getSharedPreferences(PREFS, MODE_PRIVATE)
@@ -359,23 +365,20 @@ class MainActivity : AppCompatActivity() {
         if (infoDialog?.isShowing == true) return
         val provider = CurrentLocationProvider(this)
         if (provider.hasBackgroundPermission()) return
-        val bgIntended = prefs.getBoolean(KEY_BG_INTENDED, false)
 
-        // Dos pasos (v0.4.1, Help 9799150): el AVISO DE DIVULGACIÓN va ANTES de
-        // pedir ACCESS_BACKGROUND_LOCATION. El sistema ignora en silencio la
-        // petición de segundo plano en la primera ronda, así que:
-        //  - sin intención marcada → se muestra el aviso; «Conceder» marca la
-        //    intención (KEY_BG_INTENDED) y, si falta la ubicación de primer plano,
-        //    se lanza ESA primera ronda; al volver (permissionLauncher) el aviso
-        //    se relanza y entonces sí se pide el permiso de segundo plano;
-        //  - con intención y primer plano ya concedido → aviso + petición real.
-        // «Ahora no» no marca nada: el aviso volverá la próxima vez que se abra la
-        // app (la divulgación debe preceder SIEMPRE al permiso, Help 9799150).
+        // El aviso precede SIEMPRE al permiso (Help 9799150). Al conceder:
+        //  - si falta la ubicación de primer plano → se lanza ESA primera ronda
+        //    (REQUIRED_PERMISSIONS); al volver (permissionLauncher) este método
+        //    se relanza y, con el primer plano ya concedido, se pide el de
+        //    segundo plano (el sistema lo ignora en la primera ronda).
+        //  - si ya se tiene el primer plano → se marca KEY_BG_PROMPTED y se pide
+        //    ACCESS_BACKGROUND_LOCATION directamente.
+        // «Ahora no» no pide nada y no marca nada: el aviso volverá la próxima
+        // vez que se abra la app.
         infoDialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.bg_location_title)
             .setMessage(R.string.bg_location_message)
             .setPositiveButton(R.string.bg_location_allow) { _, _ ->
-                prefs.edit().putBoolean(KEY_BG_INTENDED, true).apply()
                 if (provider.hasLocationPermission()) {
                     prefs.edit().putBoolean(KEY_BG_PROMPTED, true).apply()
                     permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_BACKGROUND_LOCATION))
@@ -389,15 +392,6 @@ class MainActivity : AppCompatActivity() {
             .setNegativeButton(R.string.not_now, null)
             .setOnDismissListener { if (infoDialog === it) infoDialog = null }
             .show()
-    }
-
-    private fun checkPermissions() {
-        val missing = REQUIRED_PERMISSIONS.filter {
-            ContextCompat.checkSelfPermission(this, it) != PackageManager.PERMISSION_GRANTED
-        }
-        if (missing.isNotEmpty()) {
-            permissionLauncher.launch(missing.toTypedArray())
-        }
     }
 
     /** Pide el permiso de lista de dispositivos (BLUETOOTH_CONNECT en API 31+, BLUETOOTH en ≤30). */
@@ -503,7 +497,6 @@ class MainActivity : AppCompatActivity() {
         const val PREFS = "wheremycar_prefs"
         private const val KEY_BATTERY_PROMPTED = "battery_prompted"
         private const val KEY_BG_PROMPTED = "bg_location_prompted"
-        private const val KEY_BG_INTENDED = "bg_location_intended"
 
         private val REQUIRED_PERMISSIONS = buildList {
             add(Manifest.permission.ACCESS_FINE_LOCATION)
