@@ -1,13 +1,13 @@
 # ToDo — "Where's my car!" (próximas sesiones)
 
-## 0. Revisar capturas y `HANDOFF.md` antes de publicar — ⏳ PENDIENTE (2026-12-29)
+## 0. Revisar capturas y `HANDOFF.md` antes de publicar — ✅ RESUELTO (2026-12-30)
 - El usuario pidió anotar que hay que **revisar las capturas de Play y `HANDOFF.md`**: el
   `HANDOFF.md` público llevaba el **número de serie** del BL8800 Pro (redactado a
   `BL8800PE…03011` el 2026-12-29 en las dos apariciones). Verificar que no quede ningún
   identificador personal (serie, IMEI, MACs reales, coordenadas) en capturas ni docs.
-- **Ojo**: las capturas de `art/play/` son las de la 0.4.0 (2026-11-25); al publicar la ficha
-  conviene **recapturar con la 0.4.1** (muestra el aviso de divulgación y el enlace a la
-  política) y repasarlas antes de subirlas a Play Console.
+- ✅ **Resuelto (2026-12-30)**: la app está **publicada en Play Store** (el usuario la subió
+  siguiendo las instrucciones de otro agente). El `HANDOFF.md` quedó redactado y las capturas
+  de `art/play/` revisadas (sin metadatos personales).
 
 > Creado 2026-11-10; actualizado 2026-11-24. La app actual es la **0.4.0** (versionCode 10,
 > Android 17/API 37 — ver §2/§3 y `HANDOFF.md`); arquitectura y evidencia de verificación en
@@ -44,8 +44,11 @@ Implementado:
   reconectar → vuelve arriba.~~ **VERIFICADO EN VIVO por el usuario (2026-11-24)**: la bola
   verde y el reordenado funcionan con radio real conectada/desconectada.
 
-## 2. Publicar en Google Play — 🔶 EN CURSO (preparación hecha en v0.4.0, 2026-11-24)
+## 2. Publicar en Google Play — ✅ PUBLICADA (2026-12-30, el usuario la subió a Play Store)
 - **Seguimiento en paralelo en el issue #1** (2026-11-25): https://github.com/jcmcharro/where-s-my-car-/issues/1
+- ✅ **La app está publicada en Play Store** (2026-12-30): el usuario la subió siguiendo las
+  instrucciones de otro agente. La build subida es la **0.4.2** (versionCode 12), firmada con
+  la clave de subida `93dbfe…8e97`; el AAB estaba en `para-enviar/wheres-my-car-0.4.2.aab`.
 - ✅ **Firma release**: keystore de subida `keys/upload-keystore.jks` (alias `upload`, RSA 2048,
   30 años) + `keystore.properties` con la contraseña; **ambos gitignorados, NUNCA versionar ni
   perder** (si se pierde, Play App Signing no deja sustituir la upload key sin recuperar cuenta).
